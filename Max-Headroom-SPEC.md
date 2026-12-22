@@ -442,3 +442,123 @@ Post:
 [ ] No color cycling, no square grid, no black sunglasses
 
 ## END OF SPEC v1.3
+
+## CORRECTION v1.4 - BACKGROUND PLANE FORMULA
+### Overrides all previous tunnel / sphere descriptions
+
+- Background graphics do NOT come from the center.
+- No tunnel, no vanishing point, no flying through, no radial expansion.
+- Background is a FLAT / slightly curved PLANE slightly behind Max.
+- Depth: Shallow. Plane is close behind shoulders/head,
+  approx 0.5-1.5m behind Max in scene scale.
+- Max is in front of a graphic wall, not inside a computer volume.
+- Motion formula: Drift / rotate from RIGHT to LEFT.
+  - Primary movement: Right-to-left pan / drift of the plane texture
+  - Secondary: Very slow rotation / shear of the plane,
+    still biased right-to-left
+  - Speed: Slow, constant, never fast scrolling
+  - Cells enter frame right, exit frame left
+- Hex cells stay same scale across frame. No center-large / edge-small
+  tunnel compression. Slight perspective bend at edges only if plane curves.
+- Cell scale lock: 12-16 hex cells across frame width, thin lines.
+- Background animates slowly even when Max freezes.
+- Glitch: Plane jumps / offsets for 2-3 frames, then resumes right-to-left drift.
+
+### Material Correction - ALL RUBBER
+- Jacket: Rubber / molded fiberglass, not cloth
+- Shirt placket: Rubber panel, not cloth
+- Bowtie: Rubber, not satin cloth
+- Hair: Rubber sculpted cap, short sides, higher top, no strands
+- Skin: Rubber prosthetic
+- RENDER RUBBER NOT CLOTH.
+
+### Face / Hair Correction
+- Face: Thinner, narrower, more Canadian (Matt Frewer), long head,
+  slim cheeks, squared jaw but not thick/wide
+- Hair: Shorter on sides, higher volume on top, slicked back,
+  3-4 big carved grooves, straight hard hairline
+
+This correction overrides Sections 4 and 12 tunnel/sphere language.
+
+## CORRECTION v1.5 - BOX BACKGROUND + YOUNGER MAX
+### Overrides v1.4 flat plane description
+
+Background is a BOX, not a single plane and not a tunnel:
+- Box planes: back wall, top plane, bottom plane, left side wall, right side wall
+- Each wall / plane has a geometric pattern (hex in our version)
+- Walls meet at visible corner edges behind / around Max
+- Top plane pattern is foreshortened, bottom plane foreshortened,
+  side walls angled in perspective
+- Box is shallow: back wall slightly behind Max,
+  side/top/bottom walls close around frame edges
+- The whole BOX rotates slowly, biased RIGHT to LEFT
+- Rotation reveals different walls over time, corner edge drifts across frame
+- No center vanishing point tunnel, no radial expansion
+- Pattern drifts right-to-left on back wall as box rotates
+- Hex scale: 12-16 cells across back wall, thin lines, green on black
+
+Character age:
+- Max looks a little younger: late 20s / early 30s, smooth rubber skin,
+  no aging, no wrinkles, youthful grin, same thinner Canadian face
+- Younger does NOT mean realistic. Still rubber prosthetic, fake, 12fps.
+
+All previous locks remain: white tux rubber, white sunglasses,
+rubber hair short sides high top, all rubber not cloth.
+
+## CORRECTION v1.6 - SHALLOW BOX DEPTH RULE
+### Perfect background shape, TOO DEEP is wrong
+
+Rule: Shallow depth between Max's back and the back wall. ALWAYS.
+
+- Back wall is immediately behind Max, almost touching his shoulders/head
+- Gap: approx 0.3-0.6m behind Max in scene scale, never a room depth
+- Box depth is compressed / squashed front-to-back
+- Side walls are SHORT in depth: narrow strips at frame edges,
+  not long walls receding away
+- Top plane is a SHORT ceiling strip, bottom plane a SHORT floor strip
+- Corner edges stay close to Max, near his head/shoulders in frame
+- No deep interior, no room, no tunnel, no space to walk behind him
+- If you can imagine standing behind Max, depth is TOO DEEP. Reject.
+- Correct feel: Max in front of a shallow graphic box / closet / backdrop,
+  graphic walls hug him close on all sides
+- Box still rotates slowly right-to-left, corner drifts, pattern on all walls
+- Rotation must not reveal deep depth. Keep box squashed while rotating.
+- Hex pattern scale unchanged: 12-16 cells across back wall, thin lines
+
+Blender implementation:
+- Build box, then scale box depth axis to 0.25-0.4 of its width
+- Place back wall 0.3-0.6m behind torso wedge
+- Camera locked chest-up, Max fills frame, box edges just outside shoulders
+
+Test: Freeze Max, look at side walls. Side wall visible width in frame
+should be a narrow angled strip, not a large receding plane.
+
+## CORRECTION v1.7 - NO TOP PLANE, CLOSER, ALL RUBBER FACE
+- Depth even closer: back wall almost touching Max, shallowest gap
+- NEVER see the top of the cube / top plane in frame
+  - Top edge is out of frame above head, or cropped
+  - Visible planes: back wall + left side + right side + sometimes bottom strip
+  - If top ceiling plane is visible, framing/box is wrong. Reject.
+- Feel is tight / claustrophobic graphic box hugging Max, not a room
+- Hair: sides less poofy, flat tight to head, short
+  Top hair higher, taller crest, slicked back rubber cap
+- Shoulders/jacket sides less poofy, flat wedge planes
+- EVERYTHING rendered rubber, including face:
+  No real skin, no pores, no skin sheen, matte rubber prosthetic face
+  No real fabric anywhere: jacket, shirt, bowtie all rubber
+  No satin, no cloth weave, no fabric folds
+- No thick glowing box edges: corners are pattern bends only
+
+## CORRECTION v1.8 - CUBE WIDTH 133% OF VIEWPORT
+- Cube / box width = 133% of viewport width (33% larger than frame)
+- Box extends beyond left and right frame edges, never fully visible
+- You see a cropped section of back wall + one corner/side wall at a time
+- As box rotates right-to-left, corner enters right, drifts left across frame
+- Cube height also exceeds viewport: top plane out of frame, never seen
+- Depth remains shallow: back wall close behind Max
+- This cropping is what makes it feel like a graphic environment,
+  not a small box set sitting behind him
+- Blender: frame width at back wall plane = W, box width = 1.33 x W
+  Center box approx on Max, offset as it rotates
+- Reject if both left and right corners are visible with margin,
+  or whole cube fits in frame. That is too small.
